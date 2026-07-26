@@ -1,5 +1,7 @@
 const cards = document.querySelectorAll('.card');
+
 const lists = document.querySelectorAll('.list');
+console.log(lists)
 
 for(const card of cards){
     card.addEventListener('dragstart', dragStart)
@@ -15,7 +17,7 @@ for(const list of lists) {
 }
 
 function dragStart(e) {
-    // this allows the drip location to know which element is being moved 
+    // this allows the drop location to know which element is being moved 
     //when you release it
     e.dataTransfer.setData("text/plain", this.id)
 
@@ -25,25 +27,26 @@ function dragEnd(){
     console.log('Drag Ended')
 }
 
-function dragOver(){
-    // this line is important because by default, browsers
-    // font allow you to drop eleemnts onto other elements
-    e.preventDefault()
+function dragOver(e){
+    // needed to allow dropping onto the list
+    e.preventDefault();
 }
 
 function dragEnter(e){
     e.preventDefault()
-    this.classListadd('over');
+    this.classList.add('over');
 }
 
 function dragLeave(e){
+    e.preventDefault()
     this.classList.remove('over')
 }
 
 function dragDrop(e){
     const id = e.dataTransfer.getData("text/plain")
-    const card = document.getElementById(id)
-
+   
+    const card = document.getElementById(id);
+  
     this.appendChild(card);
 
     this.classList.remove('over');
